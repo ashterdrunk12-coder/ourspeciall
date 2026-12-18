@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>sayangkuu, rakha!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      background: #ffffff;
+    }
+
+    .container {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px 16px;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+    }
+
+    .page.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .page-content {
+      max-width: 650px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+
+    .page-content img,
+    .page-content video {
+      max-width: 90%;
+      max-height: 38vh;
+      width: auto;
+      height: auto;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      object-fit: contain;
+      box-shadow: none !important;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+      color: #8b1e3f;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #8b1e3f;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #8b1e3f;
+      margin-bottom: 12px;
+      max-width: 90%;
+    }
+
+    .button {
+      margin-top: 20px;
+      background: #8b1e3f;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 32px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px #8b1e3f60;
+      transition: all 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #8b1e3fdd;
+    }
+
+    .heartbeat {
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.05); }
+      60% { transform: scale(1.08); }
+    }
+
+    .letter-container {
+      max-width: 550px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 20px 24px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid #8b1e3f30;
+    }
+
+    .letter-scroll {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      max-height: 380px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 16px;
+      color: #8b1e3f;
+      text-align: left;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 245, 0.5);
+      border-radius: 16px;
+    }
+
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .letter-scroll::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: #8b1e3f;
+      border-radius: 10px;
+    }
+
+    .skip-btn {
+      background: #8b1e3f15;
+      border: 2px solid #8b1e3f;
+      color: #8b1e3f;
+      border-radius: 40px;
+      padding: 8px 24px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .skip-btn:hover {
+      background: #8b1e3f;
+      color: white;
+    }
+
+    .falling {
+      position: fixed;
+      top: -30px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 1000;
+      color: #8b1e3f;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 16px 12px; }
+      h1 { font-size: 1.3rem; }
+      h2 { font-size: 1.2rem; }
+      p { font-size: 0.85rem; }
+      .button { padding: 10px 26px; font-size: 0.85rem; }
+      .page-content img,
+      .page-content video { max-height: 32vh; }
+      .letter-container { padding: 16px; }
+      .letter-scroll { max-height: 320px; font-size: 0.85rem; padding: 10px 12px; }
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 1.2rem; }
+      .page-content img,
+      .page-content video { max-height: 28vh; }
+      .letter-scroll { font-size: 0.8rem; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <div class="page active" id="page1">
+      <div class="page-content">
+        <img src="kawai.jpg" alt="git">
+        <h1>HAPPYYY SETAUNN ANJAAY, happy birthday juga anywayysss</h1>
+        <p>yey setaun cyuk, aku mau kirim ini nanti sebenernya pas ultah tp takutnya nanti aku ga sempeet jd sekalian ajaa hehe ultah kali ini juga masih bareng aku yaaa ternyata!</p>
+        <p>there's more waiting..... click to find out</p>
+        <button class="button" onclick="goToPage(2)">tap ‹𝟹</button>
+      </div>
+    </div>
+
+    <div class="page" id="page2">
+      <div class="page-content">
+        <img src="rakhaaurel.jpeg" alt="git">
+        <p>kamu udah berusaha lebih baik untuk setiap tahunnyaa</p>
+        <p>you're the bestt babee, kamuu kerenn selalu</p>
+        <button class="button" onclick="goToPage(3)">open it ‹𝟹</button>
+      </div>
+    </div>
+
+    <div class="page" id="page3">
+      <div class="page-content">
+        <img src="Yo y V.jpg" alt="git">
+        <p>UDAH TUA PLS KAMU JGN BANDELL TEYUS, tp gapapa i love u as always mass</p>
+        <button class="button" onclick="goToPage(4)">‹𝟹</button>
+      </div>
+    </div>
+
+    <div class="page" id="page4">
+      <div class="page-content">
+        <img src="jaredchapman.jpg" alt="git">
+        <p>adaa samting juga inii, dibaca sampai abiss yaaa sayangg</p>
+        <button class="button" onclick="goToPage(5)">okaay ‹𝟹</button>
+      </div>
+    </div>
+
+    <div class="page" id="page5">
+      <div class="page-content">
+        <img src="852235929500575288.jpg" style="max-width:85%;max-height:40vh;width:auto;height:auto;border-radius:20px;margin-bottom:20px;">
+        <p>sayang, hiduplah lebih lama ya.. belajar yang bener, kalo aku ngomong didengerin, dilakuin. aku sayang sama kamu, siapa lagi yang mau ngomongin kamu kalo bukan orang yg sayang sama kamu. makasih karena udah berusaha berubah demi akuuuuuu  </p>
+        <button class="button" onclick="goToPage(6)">open this</button>
+      </div>
+    </div>
+
+    <div class="page" id="page6">
+      <div class="page-content">
+        <img src="RAKHA.jpeg" style="max-width:85%;max-height:40vh;width:auto;height:auto;border-radius:20px;margin-bottom:20px;">
+        <p>semoga seterusnya mamas masih sama aku, aku masih sama mamass                                
+          hehehee <3
+        </p>
+        <button class="button" onclick="goToPage(7)">♡</button>
+      </div>
+    </div>
+
+    <div class="page" id="page7">
+      <div class="page-content">
+        <img src="RAKHA2.jpeg" style="max-width:85%;max-height:40vh;width:auto;height:auto;border-radius:20px;margin-bottom:20px;">
+        <p>it's (y)our day sayangggg, ada sesuatuu inii di baca yaa <3 </p>
+        <button class="button heartbeat" onclick="goToPage(8)">♡</button>
+      </div>
+    </div>
+
+    <div class="page" id="page8">
+      <div class="page-content">
+        <h2 id="letterTitle">happy cetaunn and happy birthday my loveee <3 </h2>
+        <div class="letter-container">
+          <div class="letter-scroll" id="letterText"></div>
+          <button class="skip-btn" id="skipBtn" onclick="skipTypingAndHide(this)">skip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="keepme.mp3" loop preload="auto"></audio>
+
+  <script>
+    const fullLetter = `it's (y)our special dayy, wish u all best things in this worlddd, makasi sayang udah suka aku, makasi yaa buat semuanya. aku saayangg kamuu sekalii. semoga semua mimpi dan harapanmu tercapai yaaa sayangggg <3 , i hope even if things sometime do not go urway u will not stop trying, u will not give up on urself and on ur thoughest days, i hope u will reminding your self of this word "u deserve better, kamu layak dirayakan dalam hal apapunn!!.. biar aku jadi salah satu yang merayakan kamuu. kamu jangan pernah ngerasa sendiri yaa, if you need someone to talk im here, and always here,  semoga hal baik selalu beriringan sama kamu, semoga semesta selalu berpihak sama kamu, semoga jalanmu selalu di permudahkan, we'll grow up together, maaf ya kalo selama ini aku banyak salah karena meybi kedepannya ak makin ngambekan HAHAHA bercandaa. maaf aku masih berusaha untuk mengerti kamu. aku selalu bangga atas setiap proses yang sudah kamu lalui, i'll  always be your #1st supporter!! ❤️❤️`;
+
+    let typingTimer, currentIdx = 0;
+
+    function startMusic() {
+      let m = document.getElementById("bg-music");
+      if (m) m.volume = 0.8;
+      m.play().catch(() => { window.musicNeedsUserInteraction = true; });
+    }
+
+    window.addEventListener('load', startMusic);
+
+    function ensureMusic() {
+      let m = document.getElementById("bg-music");
+      if (m && m.paused && !m.ended) m.play().catch(() => {});
+    }
+
+    setInterval(ensureMusic, 2000);
+
+    function tryPlay() {
+      if (window.musicNeedsUserInteraction) {
+        let m = document.getElementById("bg-music");
+        if (m && m.paused) m.play().then(() => { window.musicNeedsUserInteraction = false; });
+      }
+    }
+
+    function goToPage(n) {
+      tryPlay();
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById('page' + n).classList.add("active");
+      document.querySelector('.container').scrollTop = 0;
+      if (n === 8) {
+        confetti({ particleCount: 120, spread: 80 });
+        startTyping();
+        startFalling();
+      }
+    }
+
+    document.addEventListener('click', tryPlay);
+    document.addEventListener('touchstart', tryPlay);
+
+    function startTyping() {
+      let el = document.getElementById("letterText");
+      if (!el) return;
+      el.innerHTML = "";
+      currentIdx = 0;
+      let skipBtn = document.getElementById("skipBtn");
+      if (skipBtn) skipBtn.style.display = "inline-block";
+      if (typingTimer) clearInterval(typingTimer);
+      typingTimer = setInterval(() => {
+        if (currentIdx < fullLetter.length) {
+          let char = fullLetter.charAt(currentIdx);
+          el.innerHTML += char;
+          currentIdx++;
+          el.scrollTop = el.scrollHeight;
+        } else {
+          clearInterval(typingTimer);
+          let btn = document.getElementById("skipBtn");
+          if (btn) btn.style.display = "none";
+        }
+      }, 25);
+    }
+
+    function skipTypingAndHide(btn) {
+      clearInterval(typingTimer);
+      document.getElementById("letterText").innerHTML = fullLetter;
+      if (btn) btn.style.display = "none";
+    }
+
+    function startFalling() {
+      setInterval(() => {
+        let e = document.createElement("div");
+        e.className = "falling";
+        e.innerText = Math.random() < 0.5 ? "💖" : "💫";
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.animationDuration = 3 + Math.random() * 2 + "s";
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 5000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
